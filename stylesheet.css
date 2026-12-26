@@ -349,7 +349,7 @@ video.paper-thumbnail {
     display: contents;
   }
 
-  .paper-heading {
+  .paper-info h3 {
     overflow-wrap: anywhere;
   }
 
