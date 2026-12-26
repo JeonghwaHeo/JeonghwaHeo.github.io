@@ -86,15 +86,10 @@ a:focus-visible {
   text-underline-offset: 0.15em;
 }
 
-.theme-lens-filters {
-  position: absolute;
-  pointer-events: none;
-}
-
 .theme-toggle {
   position: fixed;
   top: 14px;
-  right: 14px;
+  right: 20px;
   z-index: 10;
   display: grid;
   place-items: center;
@@ -119,10 +114,8 @@ a:focus-visible {
 }
 
 .theme-toggle::before {
-  /* Keep a translucent blur fallback for browsers without SVG backdrop filters. */
-  -webkit-backdrop-filter: blur(3px) saturate(130%);
-  backdrop-filter: blur(3px) saturate(130%);
-  backdrop-filter: url('#theme-lens') blur(.28px) saturate(var(--toggle-lens-saturation));
+  -webkit-backdrop-filter: blur(.28px) saturate(var(--toggle-lens-saturation));
+  backdrop-filter: blur(.28px) saturate(var(--toggle-lens-saturation));
   background-color: var(--toggle-glass);
   background-image: radial-gradient(ellipse 75% 55% at 20% 1%, var(--toggle-shine), transparent 90%);
   box-shadow: inset 0 0 0 1px var(--toggle-rim);
