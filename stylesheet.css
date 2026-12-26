@@ -4,7 +4,14 @@
   --background: #ffffff;
   --text: #222222;
   --link: #1772d0;
-  --toggle-hover: rgb(0 0 0 / 6%);
+  --toggle-glass: rgb(255 255 255 / 10%);
+  --toggle-rim: rgb(55 55 55 / 17%);
+  --toggle-shine: rgb(255 255 255 / 70%);
+  --toggle-shadow: rgb(0 0 0 / 15%);
+  --toggle-icon-halo: rgb(255 255 255 / 78%);
+  --toggle-bevel-opacity: .62;
+  --toggle-bevel-hover-opacity: 1;
+  --toggle-lens-saturation: 115%;
   --muted-text: #555e68;
   --paper-venue-accent: #32675f;
   --paper-divider: #dce1e7;
@@ -15,7 +22,14 @@
   --background: #1f1f1f;
   --text: #e7e7e7;
   --link: #7ab7ff;
-  --toggle-hover: rgb(255 255 255 / 10%);
+  --toggle-glass: rgb(42 42 42 / 10%);
+  --toggle-rim: rgb(255 255 255 / 10%);
+  --toggle-shine: rgb(255 255 255 / 10%);
+  --toggle-shadow: rgb(0 0 0 / 23%);
+  --toggle-icon-halo: rgb(11 11 11 / 83%);
+  --toggle-bevel-opacity: .18;
+  --toggle-bevel-hover-opacity: .34;
+  --toggle-lens-saturation: 90%;
   --muted-text: #b8c0cb;
   --paper-venue-accent: #8ec3b5;
   --paper-divider: #414853;
@@ -72,6 +86,11 @@ a:focus-visible {
   text-underline-offset: 0.15em;
 }
 
+.theme-lens-filters {
+  position: absolute;
+  pointer-events: none;
+}
+
 .theme-toggle {
   position: fixed;
   top: 14px;
@@ -85,15 +104,58 @@ a:focus-visible {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--muted-text);
+  box-shadow: 0 2px 7px var(--toggle-shadow);
+  color: var(--text);
   cursor: pointer;
-  transition: background-color .18s ease, color .18s ease;
 }
 
-.theme-toggle:hover,
+.theme-toggle::before,
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.theme-toggle::before {
+  /* Keep a translucent blur fallback for browsers without SVG backdrop filters. */
+  -webkit-backdrop-filter: blur(3px) saturate(130%);
+  backdrop-filter: blur(3px) saturate(130%);
+  backdrop-filter: url('#theme-lens') blur(.28px) saturate(var(--toggle-lens-saturation));
+  background-color: var(--toggle-glass);
+  background-image: radial-gradient(ellipse 75% 55% at 20% 1%, var(--toggle-shine), transparent 90%);
+  box-shadow: inset 0 0 0 1px var(--toggle-rim);
+}
+
+/* Keep the bevel reflection neutral so color only comes from the refracted backdrop. */
+.theme-toggle::after {
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 76%, #000 90%, #000 94%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, transparent 76%, #000 90%, #000 94%, transparent 100%);
+  background: conic-gradient(from -45deg,
+    var(--toggle-shine), rgb(255 255 255 / 21%) 52deg, transparent 106deg,
+    rgb(255 255 255 / 15%) 149deg, var(--toggle-shine) 177deg,
+    rgb(255 255 255 / 20%) 218deg, transparent 266deg,
+    rgb(255 255 255 / 12%) 312deg, var(--toggle-shine));
+  opacity: var(--toggle-bevel-opacity);
+  transition: opacity .20s ease;
+}
+
+.theme-toggle:hover::after,
+.theme-toggle:focus-visible::after {
+  opacity: var(--toggle-bevel-hover-opacity);
+}
+
 .theme-toggle:focus-visible {
-  background-color: var(--toggle-hover);
-  color: var(--text);
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.theme-toggle > svg {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px var(--toggle-icon-halo));
 }
 
 .theme-toggle svg > * {
@@ -107,7 +169,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   body,
-  .theme-toggle,
+  .theme-toggle::after,
   .theme-toggle svg > * {
     transition: none;
   }
