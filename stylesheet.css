@@ -359,9 +359,19 @@ video.paper-thumbnail {
   font-size: 13px;
 }
 
-@media (max-width: 810px) {
-  .profile-links span {
-    flex-basis: 100%;
+.profile-links > span {
+  flex-basis: 100%;
+}
+
+@media (max-width: 480px) {
+  .profile-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+
+  .profile-links > span {
+    grid-column: 1 / -1;
   }
 }
 
