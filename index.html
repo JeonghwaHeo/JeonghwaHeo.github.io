@@ -44,7 +44,9 @@
     <link rel="icon" href="images/favicon/android-chrome-512x512.png?v=353e48" type="image/png" sizes="512x512">
     <link rel="icon" href="images/favicon/favicon.svg?v=353e48" type="image/svg+xml" sizes="any">
     <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png?v=353e48" sizes="180x180">
-    <link rel="stylesheet" href="stylesheet.css">
+    <link rel="preload" href="fonts/JHSans-Upright.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+    <link rel="preload" href="fonts/JHSans-Italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="stylesheet.css?v=16fda582">
   </head>
 
   <body>
@@ -120,7 +122,7 @@
       <section aria-labelledby="papers">
         <h2 id="papers">Papers</h2>
         <article class="paper">
-          <video class="paper-thumbnail" autoplay muted loop playsinline aria-label="Seasoned Place first-person scene walkthrough">
+          <video class="paper-thumbnail" preload="metadata" muted loop playsinline aria-label="Seasoned Place first-person scene walkthrough">
             <source src="images/SeasonedPlace.mp4" type="video/mp4">
           </video>
           <div class="paper-info">
@@ -138,7 +140,7 @@
           </div>
         </article>
         <article class="paper">
-          <video class="paper-thumbnail" autoplay muted loop playsinline aria-label="FIRST indoor digital twin reconstruction">
+          <video class="paper-thumbnail" preload="metadata" muted loop playsinline aria-label="FIRST indoor digital twin reconstruction">
             <source src="images/FIRST.mp4" type="video/mp4">
           </video>
           <div class="paper-info">
@@ -155,7 +157,7 @@
           </div>
         </article>
         <article class="paper">
-          <video class="paper-thumbnail" autoplay muted loop playsinline aria-label="HiREx robot exploration walkthrough">
+          <video class="paper-thumbnail" preload="metadata" muted loop playsinline aria-label="HiREx robot exploration walkthrough">
             <source src="images/HiREx.mp4" type="video/mp4">
           </video>
           <div class="paper-info">
@@ -285,5 +287,6 @@
         });
       })();
     </script>
+    <script src="thumbnail-playback.js" defer></script>
   </body>
 </html>
